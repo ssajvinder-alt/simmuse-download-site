@@ -71,8 +71,8 @@
           <h2 id="platforms-title">Choose your system</h2>
           <ul class="dl-platforms">
             <li><span><b>Windows</b> 10 / 11, 64-bit</span><a href="https://github.com/ssajvinder-alt/simmuse-releases/releases/latest/download/Simmuse-Setup-Windows-x64.exe">Download .exe</a></li>
-            <li><span><b>macOS</b> Apple silicon &amp; Intel</span><span class="dl-soon">Coming soon</span></li>
-            <li><span><b>Linux</b> AppImage &amp; .deb</span><span class="dl-soon">Coming soon</span></li>
+            <li><span><b>macOS</b> Apple silicon (M1 or newer)</span><a href="https://github.com/ssajvinder-alt/simmuse-releases/releases/latest/download/Simmuse-macOS-arm64.dmg">Download .dmg</a></li>
+            <li><span><b>Linux</b> 64-bit (Ubuntu, Debian and similar)</span><span><a href="https://github.com/ssajvinder-alt/simmuse-releases/releases/latest/download/Simmuse-Linux-x86_64.AppImage">.AppImage</a> · <a href="https://github.com/ssajvinder-alt/simmuse-releases/releases/latest/download/Simmuse-Linux-amd64.deb">.deb</a></span></li>
           </ul>
         </aside>
       </div>
@@ -85,11 +85,11 @@
           <p>It takes about two minutes. You only need a free AI key, which Simmuse helps you get.</p>
         </div>
         <ol class="dl-steps">
-          <li><h3>Run the installer</h3><p>Open <b>Simmuse-Setup-Windows-x64.exe</b>. If Windows says “Windows protected your PC”, choose <b>More info → Run anyway</b>.</p></li>
+          <li><h3>Run the installer</h3><p><b>Windows:</b> open the .exe; if it says “Windows protected your PC”, choose <b>More info → Run anyway</b>. <b>Mac:</b> open the .dmg, drag Simmuse to Applications, then <b>right-click it → Open</b> the first time. <b>Linux:</b> make the AppImage executable and run it, or install the .deb.</p></li>
           <li><h3>Connect your AI</h3><p>Paste your own key. A free Google Gemini key works; OpenAI, Claude, OpenRouter and local models are supported too.</p></li>
           <li><h3>Start your first project</h3><p>Ask, write, plan or schedule tasks. Files you export are saved in <b>Documents\Simmuse</b>.</p></li>
         </ol>
-        <p class="dl-note"><b>Why the Windows warning?</b> This beta isn’t code-signed yet, so Windows doesn’t recognise the publisher. Only run the installer if you downloaded it from simmuse.pro or the official <a href="https://github.com/ssajvinder-alt/simmuse-releases/releases">Simmuse releases page</a>. To check the file, run <code>Get-FileHash .\Simmuse-Setup-Windows-x64.exe</code> in PowerShell; it should match <code class="hash">6ab3830ad29605862540425d00580207c45ceceee6347f475cd527f45405de0c</code>.</p>
+        <p class="dl-note"><b>Why the security warning?</b> This beta isn’t code-signed yet, so Windows and macOS don’t recognise the publisher. If your Mac says the app is “damaged”, open Terminal and run <code>xattr -cr /Applications/Simmuse.app</code>, then open it again. Only run the installer if you downloaded it from simmuse.pro or the official <a href="https://github.com/ssajvinder-alt/simmuse-releases/releases">Simmuse releases page</a>. To check a file, compare its SHA-256 with <a href="https://github.com/ssajvinder-alt/simmuse-releases/releases/latest/download/SHA256SUMS.txt">SHA256SUMS.txt</a> (on Windows: <code>Get-FileHash .\Simmuse-Setup-Windows-x64.exe</code> in PowerShell).</p>
       </div>
     </section>
 
@@ -101,7 +101,7 @@
           <details><summary>Where is my API key stored?</summary><p>Only on your computer, encrypted by your system’s keychain. It is sent only to the AI provider it belongs to, never to Simmuse or SajuRai.</p></details>
           <details><summary>Where are my chats and files kept?</summary><p>On your computer. Chats and projects stay in the app’s local database, and exported documents are saved in your Documents\Simmuse folder.</p></details>
           <details><summary>Does it work in Punjabi and Hindi?</summary><p>Yes. You can write and speak to Simmuse in English, Punjabi or Hindi, and it replies in the same language.</p></details>
-          <details><summary>When are the Mac and Linux versions coming?</summary><p>They’re being tested now and will appear on this page as soon as they’re ready.</p></details>
+          <details><summary>Does it run on Intel Macs, ARM Linux or older systems?</summary><p>Not yet. The Mac version is for Apple silicon (M1 and newer) and the Linux versions are for 64-bit Intel/AMD computers. Windows 10 and 11 (64-bit) are supported.</p></details>
           <details><summary>Something isn’t working. How do I report it?</summary><p><a href="https://github.com/ssajvinder-alt/simmuse-releases/issues/new">Report a problem</a> on GitHub (a free GitHub account is needed). Tell us what you did, what you expected, and your Windows version. Never include your API key.</p></details>
           <details><summary>How do I uninstall it?</summary><p>Open Windows Settings → Apps → Installed apps, find Simmuse and choose Uninstall.</p></details>
         </div>
@@ -119,14 +119,24 @@
     </div>
   </footer>
   <script>
-    // On a Mac or Linux computer, say so instead of offering a Windows file first.
+    // Offer the file that matches the visitor's computer; the other systems stay in the list on the right.
     (function () {
+      var R = 'https://github.com/ssajvinder-alt/simmuse-releases/releases/latest/download/';
       var ua = navigator.userAgent || '';
+      var btn = document.getElementById('dl-main');
+      var meta = document.getElementById('dl-meta');
+      if (!btn || !meta) return;
       var isMac = /Mac OS X|Macintosh/.test(ua) && !/iPhone|iPad/.test(ua);
       var isLinux = /Linux/.test(ua) && !/Android/.test(ua);
-      if (!isMac && !isLinux) return;
-      var meta = document.getElementById('dl-meta');
-      if (meta) meta.insertAdjacentHTML('afterbegin', '<b>' + (isMac ? 'The Mac' : 'The Linux') + ' version is coming soon.</b> You can still download the Windows version for another computer. · ');
+      if (isMac) {
+        btn.href = R + 'Simmuse-macOS-arm64.dmg';
+        btn.lastChild.textContent = ' Download for Mac';
+        meta.innerHTML = 'Version 0.1.0 · macOS, Apple silicon (M1 or newer) · 120 MB · <a href="#install">Install help</a> · <a href="https://github.com/ssajvinder-alt/simmuse-releases/issues/new">Report a problem</a>';
+      } else if (isLinux) {
+        btn.href = R + 'Simmuse-Linux-x86_64.AppImage';
+        btn.lastChild.textContent = ' Download for Linux';
+        meta.innerHTML = 'Version 0.1.0 · Linux 64-bit AppImage · 125 MB · <a href="' + R + 'Simmuse-Linux-amd64.deb">Get the .deb instead</a> · <a href="https://github.com/ssajvinder-alt/simmuse-releases/issues/new">Report a problem</a>';
+      }
     })();
   </script>
 </body>
