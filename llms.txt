@@ -1,0 +1,14 @@
+# Simmuse
+
+> Simmuse (by Saju Rai) is a free desktop AI workspace for Windows, macOS (Apple silicon) and Linux. You research, write and plan inside your own projects using your own AI key: Google Gemini, OpenAI, Claude, OpenRouter or a local Ollama model. Chats and files stay on your computer. It works in English, Punjabi and Hindi, supports voice input and read-aloud with Gemini, and can run scheduled tasks from the system tray. Free beta, currently version 0.1.1. Installers are unsigned, so Windows and macOS show a first-launch security warning. Based on Hermes Agent (MIT, Nous Research).
+
+## Download
+- [Download page and install steps](https://simmuse.pro/download/)
+- [All releases and checksums](https://github.com/ssajvinder-alt/simmuse-releases/releases/latest)
+
+## Support
+- [Report a problem](https://github.com/ssajvinder-alt/simmuse-releases/issues/new)
+- Email: sajuraiteam@gmail.com
+
+## Author
+- [Saju Rai / SajuRai Studio](https://sajurai.com/)
